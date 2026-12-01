@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="nl-BE">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Contact en hulp voor Maandbalans: stel een vraag of meld een probleem." />
+    <link rel="icon" type="image/svg+xml" href="img/favicon.svg" />
+    <script>
+      // Gekozen tekstgrootte (knoppen A− / A+) meteen toepassen, vóór de pagina getekend wordt
+      try { const g = Number(localStorage.getItem('maandbalans-tekstgrootte')); if ([112.5, 125, 137.5, 150].includes(g)) document.documentElement.style.fontSize = g + '%'; } catch {}
+    </script>
+    <link rel="stylesheet" href="/src/style.css" />
+    <title>Contact en hulp — Maandbalans</title>
+    <script type="module" src="/src/pagina/contact.ts"></script>
+  </head>
+  <body>
+    <header id="kop" class="border-b border-rand">
+      <div class="mx-auto max-w-6xl px-4 py-4 flex flex-wrap items-center gap-x-4 gap-y-3">
+        <a href="index.html" class="inline-flex min-h-11 items-center gap-3" aria-label="Maandbalans — startpagina">
+          <img src="img/logo.svg" alt="" width="36" height="36" class="h-9 w-9" />
+          <span class="font-display text-2xl uppercase tracking-wide">Maandbalans</span>
+        </a>
+        <div data-tekstgrootte class="ml-auto"></div>
+        <a href="login.html" class="knop-secundair text-sm px-3">Inloggen</a>
+      </div>
+    </header>
+
+    <main class="mx-auto max-w-6xl px-4 py-8">
+      <h1 class="titel">Contact en hulp</h1>
+      <p class="mt-1 text-grijs">Een vraag, een probleem of een idee? Stuur ons een bericht. We antwoorden binnen 2 werkdagen per e-mail.</p>
+
+      <div class="mt-8 grid gap-6 lg:grid-cols-5">
+        <section class="kaart lg:col-span-3" aria-labelledby="form-titel">
+          <h2 id="form-titel" class="font-display text-2xl uppercase">Stuur een bericht</h2>
+          <form id="contact-form" class="mt-5 space-y-4" novalidate>
+            <div class="grid gap-4 sm:grid-cols-2">
+              <div>
+                <label for="naam" class="label">Naam</label>
+                <input id="naam" name="naam" type="text" autocomplete="name" maxlength="100" required class="invoer" />
+              </div>
+              <div>
+                <label for="email" class="label">E-mailadres (voor ons antwoord)</label>
+                <input id="email" name="email" type="email" autocomplete="email" maxlength="254" required class="invoer" />
+              </div>
+            </div>
+            <div>
+              <label for="onderwerp" class="label">Onderwerp</label>
+              <select id="onderwerp" name="onderwerp" required class="invoer">
+                <option value="">Kies een onderwerp</option>
+                <option value="vraag">Vraag over het gebruik</option>
+                <option value="probleem">Iets werkt niet</option>
+                <option value="account">Mijn account (wachtwoord, gegevens wissen)</option>
+                <option value="suggestie">Idee of suggestie</option>
+              </select>
+            </div>
+            <div>
+              <label for="bericht" class="label">Bericht</label>
+              <textarea id="bericht" name="bericht" rows="6" maxlength="2000" required class="invoer" aria-describedby="bericht-hulp" placeholder="Beschrijf zo concreet mogelijk wat je wilde doen en wat er gebeurde."></textarea>
+              <p id="bericht-hulp" class="mt-1 text-sm text-grijs"><span id="teller">0</span> / 2000 tekens. Zet nooit een wachtwoord of rekeningnummer in je bericht.</p>
+            </div>
+            <button type="submit" class="knop w-full sm:w-auto">Bericht versturen</button>
+          </form>
+          <div id="bedankt" class="hidden mt-5 rounded-xl border border-goed/40 bg-goed/10 px-4 py-4" role="status" tabindex="-1">
+            <p class="font-semibold">Bedankt, je bericht is verstuurd.</p>
+            <p class="mt-1 text-sm text-grijs">We antwoorden binnen 2 werkdagen op <span id="bedankt-email" class="text-wit"></span>.</p>
+            <button type="button" id="nog-een" class="knop-secundair text-sm mt-3">Nog een bericht sturen</button>
+          </div>
+        </section>
+
+        <section class="kaart lg:col-span-2 lg:self-start" aria-labelledby="faq-titel">
+          <h2 id="faq-titel" class="font-display text-2xl uppercase">Veelgestelde vragen</h2>
+          <dl class="mt-5 space-y-5 text-sm">
+            <div>
+              <dt class="font-semibold">Ik ben mijn wachtwoord vergeten.</dt>
+              <dd class="mt-1 text-grijs">Kies hiernaast het onderwerp "Mijn account". We helpen je via het e-mailadres van je account.</dd>
+            </div>
+            <div>
+              <dt class="font-semibold">Hoe wis ik mijn account en gegevens?</dt>
+              <dd class="mt-1 text-grijs">Stuur een bericht met onderwerp "Mijn account" vanaf het e-mailadres van je account. We wissen alles en bevestigen per e-mail.</dd>
+            </div>
+            <div>
+              <dt class="font-semibold">Mijn uitgave komt niet in het juiste budget.</dt>
+              <dd class="mt-1 text-grijs">Een budget geldt voor één categorie en één maand. Controleer de datum en de categorie van de transactie.</dd>
+            </div>
+            <div>
+              <dt class="font-semibold">Kan iemand anders mijn gegevens zien?</dt>
+              <dd class="mt-1 text-grijs">Nee. De database geeft elke gebruiker enkel zijn eigen gegevens, ook als iemand de website aanpast.</dd>
+            </div>
+          </dl>
+        </section>
+      </div>
+    </main>
+
+    <footer class="border-t border-rand">
+      <div class="mx-auto max-w-6xl px-4 py-8 flex flex-wrap gap-4 justify-between text-sm text-grijs">
+        <p>Maandbalans — schoolproject Syntra West, Duo 3 (Jens &amp; Afaf), 2026.</p>
+        <p>Enkel voor fictieve gegevens. Niet bedoeld voor echte financiële gegevens.</p>
+      </div>
+    </footer>
+  </body>
+</html>

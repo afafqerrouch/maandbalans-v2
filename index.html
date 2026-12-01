@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="nl-BE">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Maandbalans: je persoonlijke budgetplanner. Inkomsten, uitgaven en budgetten per maand in één overzicht." />
+    <link rel="icon" type="image/svg+xml" href="img/favicon.svg" />
+    <script>
+      // Gekozen tekstgrootte (knoppen A− / A+) meteen toepassen, vóór de pagina getekend wordt
+      try { const g = Number(localStorage.getItem('maandbalans-tekstgrootte')); if ([112.5, 125, 137.5, 150].includes(g)) document.documentElement.style.fontSize = g + '%'; } catch {}
+    </script>
+    <link rel="stylesheet" href="/src/style.css" />
+    <title>Maandbalans — persoonlijke budgetplanner</title>
+    <script type="module" src="/src/pagina/home.ts"></script>
+  </head>
+  <body>
+    <header class="mx-auto max-w-6xl px-4 py-5 flex flex-wrap items-center gap-x-4 gap-y-3">
+      <a href="index.html" class="flex min-h-11 items-center gap-3" aria-label="Maandbalans — startpagina">
+        <img src="img/logo.svg" alt="" width="36" height="36" class="h-8 w-8 sm:h-9 sm:w-9" />
+        <span class="font-display text-xl sm:text-2xl uppercase tracking-wide">Maandbalans</span>
+      </a>
+      <div data-tekstgrootte class="ml-auto"></div>
+      <nav class="flex items-center gap-2" aria-label="Account" id="account-links">
+        <a href="login.html" class="knop-secundair text-sm">Inloggen</a>
+        <!-- Op een smal scherm staat "Registreren" al groot in de hero: hier verbergen (geen horizontale scroll) -->
+        <a href="registreren.html" class="knop text-sm hidden sm:inline-flex">Registreren</a>
+      </nav>
+    </header>
+
+    <main>
+      <!-- Hero: grote smalle letters met één letter in het accent, zoals Finestar -->
+      <section class="mx-auto max-w-6xl px-4 pt-10 pb-16 sm:pt-16">
+        <h1 class="font-display uppercase leading-[0.9] tracking-wide text-[16vw] sm:text-[11vw] lg:text-[8.5rem]">
+          Maand<span class="text-accent">b</span>alans
+        </h1>
+        <p class="mt-8 max-w-3xl font-display text-2xl sm:text-4xl uppercase leading-tight">
+          Weet elke maand waar je geld naartoe gaat.
+          <span class="text-grijs">Een budget per categorie en een waarschuwing vóór je erover gaat.</span>
+        </p>
+        <div class="mt-8 flex flex-wrap gap-3" id="hero-knoppen">
+          <a href="registreren.html" class="knop">Gratis account maken</a>
+          <a href="login.html" class="knop-secundair">Ik heb al een account</a>
+        </div>
+      </section>
+
+      <!-- Wat de app doet: genummerde lijst met oranje accent -->
+      <section class="border-t border-rand" aria-labelledby="wat-titel">
+        <div class="mx-auto max-w-6xl px-4 py-16 grid gap-10 lg:grid-cols-[1fr_2fr]">
+          <h2 id="wat-titel" class="text-sm uppercase tracking-widest text-grijs">Wat Maandbalans doet</h2>
+          <ol class="space-y-6">
+            <li class="flex gap-5 border-l-2 border-accent pl-5">
+              <span class="font-display text-3xl text-accent">01</span>
+              <div>
+                <h3 class="font-display text-2xl sm:text-3xl uppercase">Inkomsten en uitgaven</h3>
+                <p class="mt-1 text-grijs">Registreer elke transactie in een paar seconden. Zoek en filter per maand, type en categorie.</p>
+              </div>
+            </li>
+            <li class="flex gap-5 border-l-2 border-rand pl-5">
+              <span class="font-display text-3xl text-grijs">02</span>
+              <div>
+                <h3 class="font-display text-2xl sm:text-3xl uppercase">Budget per categorie</h3>
+                <p class="mt-1 text-grijs">Stel een maandbudget in voor boodschappen, vrije tijd of vervoer en zie meteen hoeveel er nog over is.</p>
+              </div>
+            </li>
+            <li class="flex gap-5 border-l-2 border-rand pl-5">
+              <span class="font-display text-3xl text-grijs">03</span>
+              <div>
+                <h3 class="font-display text-2xl sm:text-3xl uppercase">Waarschuwing vooraf</h3>
+                <p class="mt-1 text-grijs">Vanaf 80 % van een budget krijg je een waarschuwing. Een uitgave die het budget overschrijdt, vraagt eerst om bevestiging.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- Vertrouwen: eigen account, eigen gegevens -->
+      <section class="border-t border-rand" aria-labelledby="veilig-titel">
+        <div class="mx-auto max-w-6xl px-4 py-16 grid gap-6 sm:grid-cols-3">
+          <h2 id="veilig-titel" class="sm:col-span-3 font-display text-3xl sm:text-4xl uppercase">Jouw gegevens, enkel van jou</h2>
+          <div class="kaart">
+            <p class="font-display text-4xl text-accent">1 account</p>
+            <p class="mt-2 text-grijs">Registreer met je e-mailadres en wachtwoord. Je wachtwoord wordt nooit leesbaar bewaard.</p>
+          </div>
+          <div class="kaart">
+            <p class="font-display text-4xl text-accent">0 inkijk</p>
+            <p class="mt-2 text-grijs">De database zelf controleert dat je enkel je eigen transacties en budgetten kunt zien.</p>
+          </div>
+          <div class="kaart">
+            <p class="font-display text-4xl text-accent">Overal</p>
+            <p class="mt-2 text-grijs">Je gegevens staan veilig opgeslagen: log in op een andere computer en alles is er nog.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="border-t border-rand">
+      <div class="mx-auto max-w-6xl px-4 py-8 flex flex-wrap gap-4 justify-between text-sm text-grijs">
+        <p>Maandbalans — schoolproject Syntra West, Duo 3 (Jens &amp; Afaf), 2026.</p>
+        <p><a href="contact.html" class="text-accent underline underline-offset-4">Contact en hulp</a></p>
+        <p>Enkel voor fictieve gegevens. Niet bedoeld voor echte financiële gegevens.</p>
+      </div>
+    </footer>
+  </body>
+</html>

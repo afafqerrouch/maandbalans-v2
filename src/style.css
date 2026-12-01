@@ -1,0 +1,109 @@
+/* Tailwind CSS v4 + ons eigen designsysteem (geïnspireerd op Finestar) */
+@import "tailwindcss";
+
+/* Welke bestanden Tailwind doorzoekt naar klassen */
+@source "../*.html";
+@source "./**/*.ts";
+
+/* Lettertype Anton: lokaal in fonts/ (gratis, open licentie OFL, zie fonts/LICENSE-Anton-OFL.txt) */
+@font-face {
+  font-family: "Anton";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/anton-latin-400-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Anton";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/anton-latin-ext-400-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@theme {
+  /* Merkkleuren */
+  --color-nacht: #0b0d12; /* achtergrond */
+  --color-accent: #d28f3f; /* warm oranje accent */
+  --color-wit: #edeff2; /* gebroken wit, hoofdtekst */
+
+  /* Ondersteunende kleuren */
+  --color-kaart: #12151c; /* kaarten en panelen */
+  --color-rand: #252a35; /* dunne randen */
+  --color-grijs: #8f97a4; /* secundaire tekst (contrast > 4.5:1 op nacht) */
+  --color-goed: #4caf7a; /* binnen budget / inkomst */
+  --color-fout: #e5534b; /* overschreden / fout */
+
+  --font-display: "Anton", "Impact", sans-serif;
+  --font-sans: ui-sans-serif, system-ui, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+@layer base {
+  /* Tekstgrootte: standaard 100 % (16 px). Met de knoppen A− / A+ in de bovenbalk
+     kiest elke gebruiker zelf een grotere letter (tot 150 %). Omdat alles in rem
+     staat, schalen tekst, knoppen en afstanden mee. Zie tekstgrootteKnoppen() in ui.ts. */
+  body {
+    @apply bg-nacht text-wit font-sans antialiased min-h-screen;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-accent;
+  }
+}
+
+/* Herbruikbare componenten: één keer gedefinieerd, overal gebruikt */
+@layer components {
+  .knop {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-accent px-5 py-2.5 font-semibold text-nacht transition hover:brightness-110 disabled:opacity-60 cursor-pointer;
+  }
+  .knop-secundair {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-rand px-4 py-2 font-medium text-wit transition hover:border-accent hover:text-accent cursor-pointer;
+  }
+  /* Kleine knoppen: minstens 44 px hoog, zodat ze ook met een trillende hand
+     of op een gsm makkelijk te raken zijn (WCAG 2.5.5). */
+  .knop-gevaar {
+    @apply inline-flex min-h-11 items-center justify-center rounded-full px-3 text-sm text-fout transition hover:bg-fout/10 cursor-pointer;
+  }
+  .knop-klein {
+    @apply inline-flex min-h-11 items-center justify-center rounded-full px-3 text-sm text-grijs transition hover:text-accent cursor-pointer;
+  }
+  .kaart {
+    @apply min-w-0 rounded-2xl border border-rand bg-kaart p-5 sm:p-6; /* min-w-0: een lange keuzelijst mag de kaart niet breder dan het scherm maken */
+  }
+  .label {
+    @apply mb-1 block text-sm font-medium text-grijs;
+  }
+  .invoer {
+    @apply min-h-11 w-full rounded-xl border border-rand bg-nacht px-3 py-2.5 text-wit placeholder:text-grijs/60 transition focus:border-accent focus:outline-none;
+  }
+  .invoer[aria-invalid="true"] {
+    @apply border-fout;
+  }
+  .veld-fout {
+    @apply mt-1 text-sm text-fout;
+  }
+  .titel {
+    @apply font-display text-4xl sm:text-5xl uppercase tracking-wide;
+  }
+  .nav-link {
+    @apply inline-flex min-h-11 items-center rounded-full px-4 py-2 text-sm text-grijs transition hover:text-wit;
+  }
+  .nav-link-actief {
+    @apply bg-accent/15 text-accent;
+  }
+  .venster {
+    @apply m-auto w-[min(92vw,28rem)] rounded-2xl border border-rand bg-kaart p-6 text-wit backdrop:bg-black/70;
+  }
+  .balk {
+    @apply h-2.5 w-full overflow-hidden rounded-full bg-rand;
+  }
+  .balk-vulling {
+    @apply h-full rounded-full transition-[width] duration-700 ease-out motion-reduce:transition-none;
+  }
+}
+
+input[type="month"]::-webkit-calendar-picker-indicator,
+input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: invert(0.8);
+}

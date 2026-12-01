@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="nl-BE">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <link rel="icon" type="image/svg+xml" href="img/favicon.svg" />
+    <script>
+      // Gekozen tekstgrootte (knoppen A− / A+) meteen toepassen, vóór de pagina getekend wordt
+      try { const g = Number(localStorage.getItem('maandbalans-tekstgrootte')); if ([112.5, 125, 137.5, 150].includes(g)) document.documentElement.style.fontSize = g + '%'; } catch {}
+    </script>
+    <link rel="stylesheet" href="/src/style.css" />
+    <title>Rekeningen — Maandbalans</title>
+    <script type="module" src="/src/pagina/rekeningen.ts"></script>
+  </head>
+  <body>
+    <header id="kop" class="border-b border-rand">
+      <div class="mx-auto max-w-6xl px-4 py-4 h-[69px]"></div>
+    </header>
+    <main class="mx-auto max-w-6xl px-4 py-8">
+      <div>
+        <h1 class="titel">Rekeningen</h1>
+        <p class="mt-1 text-grijs">Je zichtrekening en spaarrekeningen, met het saldo van alle transacties erop.</p>
+      </div>
+
+      <div class="mt-8 grid gap-6 lg:grid-cols-3">
+        <section class="kaart lg:self-start" aria-labelledby="form-titel">
+          <h2 id="form-titel" class="font-display text-2xl uppercase">Nieuwe rekening</h2>
+          <form id="rekening-form" class="mt-5 space-y-4" novalidate>
+            <div>
+              <label for="naam" class="label">Naam</label>
+              <input id="naam" name="naam" type="text" maxlength="50" required class="invoer" placeholder="bv. Spaarrekening vakantie" />
+            </div>
+            <div>
+              <label for="type" class="label">Soort rekening</label>
+              <select id="type" name="type" required class="invoer">
+                <option value="zicht">Zichtrekening (dagelijks)</option>
+                <option value="spaar">Spaarrekening</option>
+              </select>
+            </div>
+            <div class="flex gap-3 pt-2">
+              <button type="submit" class="knop flex-1">Opslaan</button>
+              <button type="button" id="annuleer-wijzigen" class="knop-secundair hidden">Annuleren</button>
+            </div>
+          </form>
+          <p class="mt-4 text-sm text-grijs">Een rekening met transacties kan je niet verwijderen. Zo verdwijnen er geen gegevens ongemerkt.</p>
+        </section>
+
+        <section class="kaart lg:col-span-2" aria-labelledby="lijst-titel">
+          <h2 id="lijst-titel" class="font-display text-2xl uppercase">Jouw rekeningen</h2>
+          <p id="totaal" class="mt-1 text-sm text-grijs"></p>
+          <ul id="rekening-lijst" class="mt-5 divide-y divide-rand"></ul>
+        </section>
+      </div>
+    </main>
+  </body>
+</html>

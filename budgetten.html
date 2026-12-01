@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="nl-BE">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <link rel="icon" type="image/svg+xml" href="img/favicon.svg" />
+    <script>
+      // Gekozen tekstgrootte (knoppen A− / A+) meteen toepassen, vóór de pagina getekend wordt
+      try { const g = Number(localStorage.getItem('maandbalans-tekstgrootte')); if ([112.5, 125, 137.5, 150].includes(g)) document.documentElement.style.fontSize = g + '%'; } catch {}
+    </script>
+    <link rel="stylesheet" href="/src/style.css" />
+    <title>Budgetten — Maandbalans</title>
+    <script type="module" src="/src/pagina/budgetten.ts"></script>
+  </head>
+  <body>
+    <header id="kop" class="border-b border-rand">
+      <div class="mx-auto max-w-6xl px-4 py-4 h-[69px]"></div>
+    </header>
+    <main class="mx-auto max-w-6xl px-4 py-8">
+      <div class="flex flex-wrap items-end gap-4">
+        <div>
+          <h1 class="titel">Budgetten</h1>
+          <p class="mt-1 text-grijs">Stel per maand een budget in per uitgavecategorie.</p>
+        </div>
+        <div class="ml-auto">
+          <label for="maand" class="label">Maand</label>
+          <input id="maand" type="month" class="invoer" />
+        </div>
+      </div>
+
+      <div class="mt-8 grid gap-6 lg:grid-cols-3">
+        <section class="kaart lg:self-start" aria-labelledby="form-titel">
+          <h2 id="form-titel" class="font-display text-2xl uppercase">Nieuw budget</h2>
+          <form id="budget-form" class="mt-5 space-y-4" novalidate>
+            <div>
+              <label for="categorie" class="label">Categorie (enkel uitgaven)</label>
+              <select id="categorie" name="categorie" required class="invoer"></select>
+            </div>
+            <div>
+              <label for="budget-maand" class="label">Maand</label>
+              <input id="budget-maand" name="maand" type="month" required class="invoer" />
+            </div>
+            <div>
+              <label for="bedrag" class="label">Budget (€)</label>
+              <input id="bedrag" name="bedrag" type="text" inputmode="decimal" required class="invoer tabular-nums" placeholder="bv. 150,00" />
+            </div>
+            <div class="flex gap-3 pt-2">
+              <button type="submit" class="knop flex-1">Opslaan</button>
+              <button type="button" id="annuleer-wijzigen" class="knop-secundair hidden">Annuleren</button>
+            </div>
+          </form>
+          <p class="mt-4 text-sm text-grijs">Vanaf 80 % verbruik krijg je een waarschuwing. Vanaf 100 % is het budget overschreden.</p>
+        </section>
+
+        <section class="kaart lg:col-span-2" aria-labelledby="lijst-titel">
+          <div class="flex flex-wrap items-center gap-3">
+            <h2 id="lijst-titel" class="font-display text-2xl uppercase">Budgetten voor <span id="maand-naam"></span></h2>
+            <button type="button" id="kopieer" class="knop-secundair text-sm px-3 ml-auto">Kopieer van vorige maand</button>
+          </div>
+          <ul id="budget-lijst" class="mt-5 space-y-6"></ul>
+        </section>
+      </div>
+    </main>
+  </body>
+</html>

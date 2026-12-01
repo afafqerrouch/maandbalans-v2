@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="nl-BE">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <link rel="icon" type="image/svg+xml" href="img/favicon.svg" />
+    <script>
+      // Gekozen tekstgrootte (knoppen A− / A+) meteen toepassen, vóór de pagina getekend wordt
+      try { const g = Number(localStorage.getItem('maandbalans-tekstgrootte')); if ([112.5, 125, 137.5, 150].includes(g)) document.documentElement.style.fontSize = g + '%'; } catch {}
+    </script>
+    <link rel="stylesheet" href="/src/style.css" />
+    <title>Transacties — Maandbalans</title>
+    <script type="module" src="/src/pagina/transacties.ts"></script>
+  </head>
+  <body>
+    <header id="kop" class="border-b border-rand">
+      <div class="mx-auto max-w-6xl px-4 py-4 h-[69px]"></div>
+    </header>
+    <main class="mx-auto max-w-6xl px-4 py-8">
+      <div class="flex flex-wrap items-end gap-4">
+        <div>
+          <h1 class="titel">Transacties</h1>
+          <p class="mt-1 text-grijs">Inkomsten en uitgaven toevoegen, zoeken, wijzigen en verwijderen.</p>
+        </div>
+      </div>
+
+      <div class="mt-8 grid gap-6 lg:grid-cols-3">
+        <section class="kaart lg:self-start" aria-labelledby="form-titel">
+          <h2 id="form-titel" class="font-display text-2xl uppercase">Nieuwe transactie</h2>
+          <form id="transactie-form" class="mt-5 space-y-4" novalidate>
+            <div>
+              <label for="datum" class="label">Datum</label>
+              <input id="datum" name="datum" type="date" required class="invoer" />
+            </div>
+            <div>
+              <label for="omschrijving" class="label">Omschrijving</label>
+              <input id="omschrijving" name="omschrijving" type="text" maxlength="100" required class="invoer" placeholder="bv. Supermarkt" />
+            </div>
+            <div>
+              <label for="bedrag" class="label">Bedrag (€)</label>
+              <input id="bedrag" name="bedrag" type="text" inputmode="decimal" required class="invoer tabular-nums" placeholder="bv. 12,50" />
+            </div>
+            <div>
+              <label for="categorie" class="label">Categorie</label>
+              <select id="categorie" name="categorie" required class="invoer"></select>
+            </div>
+            <div>
+              <label for="rekening" class="label">Rekening</label>
+              <select id="rekening" name="rekening" required class="invoer"></select>
+              <a href="rekeningen.html" class="mt-1 inline-block text-sm text-accent underline underline-offset-4">Rekeningen beheren</a>
+            </div>
+            <div class="flex gap-3 pt-2">
+              <button type="submit" class="knop flex-1">Opslaan</button>
+              <button type="button" id="annuleer-wijzigen" class="knop-secundair hidden">Annuleren</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="kaart lg:col-span-2" aria-labelledby="lijst-titel">
+          <h2 id="lijst-titel" class="sr-only">Lijst met transacties</h2>
+          <form id="filter-form" class="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4" role="search">
+            <div class="sm:col-span-2 xl:col-span-4">
+              <label for="zoek" class="label">Zoeken</label>
+              <input id="zoek" name="zoek" type="search" class="invoer" placeholder="Zoek op omschrijving" />
+            </div>
+            <div class="sm:col-span-2 xl:col-span-4">
+              <label for="filter-maand" class="label">Maand</label>
+              <input id="filter-maand" name="maand" type="month" class="invoer" />
+            </div>
+            <div>
+              <label for="filter-type" class="label">Type</label>
+              <select id="filter-type" name="type" class="invoer">
+                <option value="">Alle</option>
+                <option value="inkomst">Inkomsten</option>
+                <option value="uitgave">Uitgaven</option>
+              </select>
+            </div>
+            <div>
+              <label for="filter-categorie" class="label">Categorie</label>
+              <select id="filter-categorie" name="categorie" class="invoer"></select>
+            </div>
+            <div class="flex items-end">
+              <button type="button" id="wis-filters" class="knop-secundair w-full">Wis filters</button>
+            </div>
+          </form>
+          <div class="mt-5 flex flex-wrap items-center gap-3">
+            <p id="lijst-samenvatting" class="text-sm text-grijs" aria-live="polite"></p>
+            <button type="button" id="exporteer" class="knop-secundair text-sm px-3 sm:ml-auto">Exporteer naar Excel (CSV)</button>
+          </div>
+          <ul id="transactie-lijst" class="mt-2 divide-y divide-rand"></ul>
+        </section>
+      </div>
+    </main>
+  </body>
+</html>

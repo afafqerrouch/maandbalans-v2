@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="nl-BE">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="img/favicon.svg" />
+    <script>
+      // Gekozen tekstgrootte (knoppen A− / A+) meteen toepassen, vóór de pagina getekend wordt
+      try { const g = Number(localStorage.getItem('maandbalans-tekstgrootte')); if ([112.5, 125, 137.5, 150].includes(g)) document.documentElement.style.fontSize = g + '%'; } catch {}
+    </script>
+    <link rel="stylesheet" href="/src/style.css" />
+    <title>Inloggen — Maandbalans</title>
+    <script type="module" src="/src/pagina/login.ts"></script>
+  </head>
+  <body>
+    <header class="mx-auto max-w-6xl px-4 py-5 flex flex-wrap items-center gap-x-4 gap-y-3">
+      <a href="index.html" class="inline-flex min-h-11 items-center gap-3" aria-label="Maandbalans — startpagina">
+        <img src="img/logo.svg" alt="" width="36" height="36" class="h-9 w-9" />
+        <span class="font-display text-2xl uppercase tracking-wide">Maandbalans</span>
+      </a>
+      <div data-tekstgrootte class="ml-auto"></div>
+    </header>
+    <main class="mx-auto max-w-md px-4 py-10">
+      <h1 class="titel">Inloggen</h1>
+      <p class="mt-2 text-grijs">Welkom terug. Log in om je dashboard te zien.</p>
+      <p id="login-reden" class="mt-4 hidden rounded-xl border border-accent/40 bg-accent/10 px-4 py-3 text-sm" role="status"></p>
+      <form id="login-form" class="kaart mt-6 space-y-4" novalidate>
+        <div>
+          <label for="email" class="label">E-mailadres</label>
+          <input id="email" name="email" type="email" autocomplete="email" required class="invoer" />
+        </div>
+        <div>
+          <label for="wachtwoord" class="label">Wachtwoord</label>
+          <input id="wachtwoord" name="wachtwoord" type="password" autocomplete="current-password" required class="invoer" />
+        </div>
+        <button type="submit" class="knop w-full">Inloggen</button>
+      </form>
+      <p class="mt-6 text-center text-sm text-grijs">
+        Nog geen account? <a href="registreren.html" class="text-accent underline underline-offset-4">Registreer hier</a>
+      </p>
+      <p class="mt-2 text-center text-sm text-grijs">
+        Wachtwoord vergeten of een probleem? <a href="contact.html" class="text-accent underline underline-offset-4">Contacteer ons</a>
+      </p>
+      <p class="mt-2 text-center text-sm text-grijs">Maandbalans is een schoolproject van Syntra West (Duo 3: Jens &amp; Afaf). Geen bank: gebruik enkel fictieve gegevens.</p>
+    </main>
+  </body>
+</html>
